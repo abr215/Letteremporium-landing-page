@@ -1,0 +1,308 @@
+/* =====================================================
+   FONT  -  Product Sans (files in /src/fonts)
+   ===================================================== */
+@font-face {
+  font-family: "Product Sans";
+  src: url("./fonts/product-sans-regular.ttf") format("truetype");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Product Sans";
+  src: url("./fonts/product-sans-italic.ttf") format("truetype");
+  font-weight: 400; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: "Product Sans";
+  src: url("./fonts/product-sans-bold.ttf") format("truetype");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Product Sans";
+  src: url("./fonts/product-sans-bold-italic.ttf") format("truetype");
+  font-weight: 700; font-style: italic; font-display: swap;
+}
+
+/* =====================================================
+   TOKENS
+   ===================================================== */
+:root {
+  --ember-800: #8A2C00;
+  --ember-700: #C13F00;
+  --orange-600: #E4500A;
+  --orange-500: #FF6A13;
+  --orange-400: #FF8A2B;
+  --amber-300: #FFB35C;
+  --paper: #FFF7F0;
+  --ink: #1A1410;
+  --ink-soft: #6B5D52;
+
+  --font: "Product Sans", "Segoe UI", system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { min-height: 100%; }
+
+body {
+  min-height: 100vh;
+  font-family: var(--font);
+  font-weight: 400;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.page {
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: max(44px, env(safe-area-inset-top)) 22px max(44px, env(safe-area-inset-bottom));
+  background:
+    radial-gradient(700px 420px at 50% -8%, #FFE4CC 0%, transparent 70%),
+    var(--paper);
+  overflow: hidden;
+}
+
+.stack {
+  width: min(540px, 100%);
+  text-align: center;
+  animation: rise .8s cubic-bezier(.2,.8,.2,1) both;
+}
+
+/* =====================================================
+   HEADER
+   ===================================================== */
+.logo {
+  display: block;
+  width: clamp(240px, 64vw, 330px);
+  height: auto;
+  margin: 0 auto clamp(30px, 6vw, 44px);
+}
+
+.eyebrow { display: flex; align-items: center; gap: 18px; }
+.rule { flex: 1; height: 1px; background: #8E8176; opacity: .6; }
+.eyebrow-text {
+  font-weight: 700;
+  font-size: .85rem;
+  letter-spacing: .42em;
+  text-transform: uppercase;
+  color: #2A211A;
+  margin-right: -.42em;
+}
+
+h1 {
+  margin-top: 22px;
+  font-weight: 700;
+  font-size: clamp(2.7rem, 11vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+.h-top, .h-accent { display: block; }
+.h-top { color: var(--ink); }
+.h-accent {
+  background: linear-gradient(90deg, var(--orange-600), var(--orange-500) 55%, var(--orange-400));
+  -webkit-background-clip: text;
+          background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding-bottom: .08em;
+}
+
+.sub {
+  margin: 22px auto 0;
+  max-width: 30ch;
+  font-size: clamp(1.02rem, 3.7vw, 1.18rem);
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+/* =====================================================
+   STAGE  -  big type + colour behind the glass
+   (glass only looks like glass when there is something behind it)
+   ===================================================== */
+.stage {
+  position: relative;
+  margin-top: clamp(34px, 7vw, 48px);
+}
+
+.backdrop {
+  position: absolute;
+  top: -10px; bottom: -10px;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+          mask-image: linear-gradient(180deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+}
+
+
+/* the glowing "ball" of colour behind the glass, like in the reference */
+.orb { position: absolute; border-radius: 50%; filter: blur(6px); }
+.orb-a {
+  width: clamp(90px, 24vw, 130px); aspect-ratio: 1;
+  right: calc(50% - min(270px, 46vw) + 70px);
+  top: 36%;
+  background: radial-gradient(circle at 35% 30%, #FFD08A, var(--orange-500) 55%, var(--orange-600));
+  box-shadow: 0 0 60px 18px rgba(255,106,19,.45);
+}
+.orb-b {
+  width: clamp(70px, 18vw, 100px); aspect-ratio: 1;
+  left: calc(50% - min(270px, 46vw) + 40px);
+  top: 8%;
+  background: radial-gradient(circle at 35% 30%, #FFE2B8, var(--amber-300) 60%, var(--orange-400));
+  box-shadow: 0 0 50px 14px rgba(255,179,92,.5);
+}
+
+/* =====================================================
+   GLASS BUTTONS  -  values taken from the reference code
+   ===================================================== */
+.links {
+  position: relative;
+  z-index: 1;
+  list-style: none;
+  display: grid;
+  gap: 22px;
+}
+
+.glass-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 14px 16px 14px 24px;
+  min-height: 92px;
+  text-align: left;
+  text-decoration: none;
+  color: var(--ink);
+  border-radius: 999px;
+  isolation: isolate;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+
+  background: #ffffff59;
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+          backdrop-filter: blur(24px) saturate(180%);
+  border: 2px solid #ffffffb3;
+  box-shadow:
+    inset 0 2px #fff,
+    0 20px 40px #0002;
+  background-image: linear-gradient(#fff8, #0000);
+
+  transition:
+    transform .3s cubic-bezier(.2,.8,.2,1),
+    box-shadow .3s cubic-bezier(.2,.8,.2,1),
+    border-color .3s ease,
+    background-color .3s ease;
+}
+
+.gb-icon {
+  flex: 0 0 64px; width: 64px; height: 64px;
+  display: grid; place-items: center;
+}
+.gb-icon svg { width: 52px; height: 52px; display: block; }
+
+.gb-divider {
+  flex: 0 0 2px;
+  height: 46px;
+  margin: 0 22px 0 14px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--orange-400), var(--orange-600));
+  transition: background .3s ease;
+}
+
+.gb-text { flex: 1; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.gb-pre  { font-size: 1.08rem; color: #2E241C; transition: color .3s ease; }
+.gb-name {
+  font-weight: 700;
+  font-size: 1.6rem;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  color: var(--ink);
+  transition: color .3s ease;
+}
+
+.gb-arrow {
+  flex: 0 0 58px; width: 58px; height: 58px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(160deg, var(--orange-400), var(--orange-600));
+  box-shadow: inset 0 1.5px 0 rgba(255,255,255,.55), 0 8px 14px -4px rgba(228,80,10,.6);
+  transition: transform .3s cubic-bezier(.2,.8,.2,1), background .3s ease, color .3s ease;
+}
+.gb-arrow svg { width: 25px; height: 25px; }
+
+/* ---------- HOVER: glass turns orange ---------- */
+@media (hover: hover) {
+  .glass-btn:hover {
+    transform: translateY(-4px);
+    background-color: rgba(255, 106, 19, .78);
+    border-color: #ffffffcc;
+    box-shadow:
+      inset 0 2px #ffffffaa,
+      0 26px 46px rgba(228, 80, 10, .38);
+  }
+  .glass-btn:hover .gb-pre  { color: rgba(255,255,255,.95); }
+  .glass-btn:hover .gb-name { color: #fff; }
+  .glass-btn:hover .gb-divider { background: rgba(255,255,255,.9); }
+  .glass-btn:hover .gb-arrow { background: #fff; color: var(--orange-600); transform: translateX(4px); }
+  .glass-btn:hover .gb-icon svg[stroke] { stroke: #fff; }
+}
+
+.glass-btn:active {
+  transform: translateY(1px) scale(.992);
+  box-shadow: inset 0 3px 8px #0002, 0 8px 16px #0002;
+}
+.glass-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+.foot { margin-top: clamp(44px, 8vw, 60px); }
+.foot-brand {
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: .42em;
+  text-transform: uppercase;
+  color: #2A211A;
+  margin-right: -.42em;
+}
+.foot-since {
+  display: block;
+  margin-top: 12px;
+  font-size: .78rem;
+  letter-spacing: .26em;
+  margin-right: -.26em;
+  text-transform: uppercase;
+  color: #4A3F36;
+}
+
+/* =====================================================
+   MOTION
+   ===================================================== */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stack { animation: none; }
+  .glass-btn, .gb-arrow, .gb-pre, .gb-name, .gb-divider { transition: none; }
+}
+
+/* =====================================================
+   SMALL PHONES
+   ===================================================== */
+@media (max-width: 420px) {
+  .glass-btn { min-height: 82px; padding: 12px 12px 12px 18px; }
+  .gb-icon { flex-basis: 48px; width: 48px; height: 48px; }
+  .gb-icon svg { width: 40px; height: 40px; }
+  .gb-divider { height: 38px; margin: 0 14px 0 10px; }
+  .gb-pre  { font-size: .95rem; }
+  .gb-name { font-size: 1.3rem; }
+  .gb-arrow { flex-basis: 48px; width: 48px; height: 48px; }
+  .gb-arrow svg { width: 21px; height: 21px; }
+  .eyebrow { gap: 12px; }
+  .eyebrow-text, .foot-brand { letter-spacing: .3em; margin-right: -.3em; font-size: .76rem; }
+}
