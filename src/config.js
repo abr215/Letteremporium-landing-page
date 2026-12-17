@@ -17,13 +17,13 @@ export const LINKS = [
     id: "instagram",
     pre: "Follow Us on",
     name: "Instagram",
-    url: "https://www.instagram.com/yourhandle",
+    url: "https://www.instagram.com/letteremporium",
   },
   {
     id: "website",
     pre: "Visit Our",
     name: "Website",
-    url: "https://www.yourwebsite.com",
+    url: "https://letteremporium.in/",
   },
   {
     id: "whatsapp",
@@ -31,7 +31,7 @@ export const LINKS = [
     name: "WhatsApp",
     // country code + number, no + or spaces
     url:
-      "https://wa.me/919999999999?text=" +
+      "https://wa.me/919826161638?text=" +
       encodeURIComponent("Hi Letter Emporium, I found you through your QR code."),
   },
 ];
